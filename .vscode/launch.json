@@ -1,0 +1,86 @@
+{
+  // 调试 cordis-learning 下的 14 个示例。
+  //
+  // 示例是 TypeScript，运行时靠 tsx 直接执行，不需要先编译：
+  //     node --import tsx/esm cordis-learning/01-hello-plugin/index.ts
+  //
+  // 所以调试配置把同一个 loader 交给调试器（runtimeArgs），并加上
+  // --enable-source-maps：tsx 产出内联 sourcemap，但 Node 需要这个开关
+  // 才会把它用于堆栈；断点能落在 .ts 的原始行上也是靠它。
+  "version": "0.2.0",
+  "configurations": [
+    {
+      // 最常用：从下拉框选一个示例，自动从第一行开始。
+      "name": "教程：选择示例调试",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/cordis-learning/${input:example}/index.ts",
+      "cwd": "${workspaceFolder}",
+      "runtimeArgs": ["--import", "tsx/esm", "--enable-source-maps"],
+      "sourceMaps": true,
+      // 跳过 Node 内部与第三方依赖，单步时不会掉进 react / tsx 里。
+      // 注意示例 import 的 vendor 源码不在 node_modules 下，不会被跳过。
+      "skipFiles": ["<node_internals>/**", "**/node_modules/**"],
+      // 只在工作区内找 sourcemap，省掉对 node_modules 的无效搜索。
+      "resolveSourceMapLocations": ["${workspaceFolder}/**"],
+      "smartStep": true,
+      "console": "integratedTerminal",
+      "internalConsoleOptions": "neverOpen"
+    },
+    {
+      // 适合改完正在看的那个文件后立刻重跑：在当前编辑器标签上直接 F5。
+      // 11–14 的示例会在运行时动态 import plugins/ 下的文件，
+      // 断点同样有效（同一套 sourcemap 机制）。
+      "name": "教程：调试当前文件",
+      "type": "node",
+      "request": "launch",
+      "program": "${file}",
+      "cwd": "${workspaceFolder}",
+      "runtimeArgs": ["--import", "tsx/esm", "--enable-source-maps"],
+      "sourceMaps": true,
+      "skipFiles": ["<node_internals>/**", "**/node_modules/**"],
+      "resolveSourceMapLocations": ["${workspaceFolder}/**"],
+      "smartStep": true,
+      "console": "integratedTerminal",
+      "internalConsoleOptions": "neverOpen"
+    },
+    {
+      // 排查「加载器本身」的问题时才用：不跳过 node_modules，
+      // 可以单步进 tsx 的转译与模块解析流程。
+      "name": "教程：调试当前文件（进入 tsx 加载器）",
+      "type": "node",
+      "request": "launch",
+      "program": "${file}",
+      "cwd": "${workspaceFolder}",
+      "runtimeArgs": ["--import", "tsx/esm", "--enable-source-maps"],
+      "sourceMaps": true,
+      "skipFiles": ["<node_internals>/**"],
+      "smartStep": false,
+      "console": "integratedTerminal",
+      "internalConsoleOptions": "neverOpen"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "example",
+      "type": "pickString",
+      "description": "选择要调试的示例",
+      "options": [
+        "01-hello-plugin",
+        "02-provide-inject",
+        "03-service-class",
+        "04-events",
+        "05-effects",
+        "06-inject-reactivity",
+        "07-nested-plugins",
+        "08-isolate",
+        "09-reflection",
+        "10-capstone",
+        "11-loader-basics",
+        "12-config-driven",
+        "13-patch-layers",
+        "14-host-client"
+      ]
+    }
+  ]
+}
