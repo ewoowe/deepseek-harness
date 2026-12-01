@@ -1,0 +1,33 @@
+{
+  // 第二部分（11–14）的类型检查配置。
+  //
+  // 唯一的实质差异是下面的 paths：把 `@deepseek-ai/cordis*` 的**裸包导入**也指到
+  // vendor 源码。
+  //
+  // 为什么需要：vendor/loader 与 vendor/include 的源码里写的是
+  // `import ... from '@deepseek-ai/cordis'`，默认解析到 cordis 的构建产物
+  // `lib/types/index.d.ts`；而教程用的是 `src/index.ts`。两处声明结构相同但来源
+  // 不同，于是 `Context` 变成两个互不兼容的类型 —— 仓库的 tsconfig.base.json 把
+  // 这个现象叫作「把宿主类型分裂成两个平面」。统一到 src 后，两边是同一个声明。
+  //
+  // 检查方式：
+  //   node_modules/.bin/tsc --noEmit -p cordis-learning/tsconfig.advanced.json
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    // baseUrl 在 TS 7.0 会移除；这里仍需要它来锚定 paths（去掉它 paths 会失效）。
+    "ignoreDeprecations": "6.0",
+    "paths": {
+      "@deepseek-ai/cordis": ["../vendor/cordis/src/index.ts"],
+      "@deepseek-ai/cordis-plugin-loader": ["../vendor/loader/src/index.ts"]
+    }
+  },
+  "include": [
+    "11-loader-basics/**/*.ts",
+    "12-config-driven/**/*.ts",
+    "13-patch-layers/**/*.ts",
+    "14-host-client/**/*.ts"
+  ],
+  // 清掉基础配置里的 exclude，否则 11–14 会被排除在外
+  "exclude": []
+}

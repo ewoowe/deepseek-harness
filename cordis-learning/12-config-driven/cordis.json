@@ -1,0 +1,12 @@
+[
+  {
+    "id": "echo-a",
+    "name": "./plugins/echo.ts",
+    "config": { "message": "来自 cordis.json 的 A" }
+  },
+  {
+    "id": "echo-b",
+    "name": "./plugins/echo.ts",
+    "config": { "message": "来自 cordis.json 的 B" }
+  }
+]

@@ -1,0 +1,39 @@
+{
+  // 第一部分（01–10）的类型检查配置。
+  //
+  // 第二部分（11–14）要 import Loader / Include 的源码，那些源码从
+  // `@deepseek-ai/cordis` 取类型时会解析到构建产物 d.ts，与教程从 src 取的
+  // Context 形成「同构但不同源」的两个类型平面。它需要不同的解析设置，
+  // 所以单独放在 tsconfig.advanced.json 里检查。
+  //
+  // 检查方式：
+  //   node_modules/.bin/tsc --noEmit -p cordis-learning/tsconfig.json
+  //   node_modules/.bin/tsc --noEmit -p cordis-learning/tsconfig.advanced.json
+  "compilerOptions": {
+    "target": "es2024",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    // 示例之间用显式 .ts 后缀互相引用（tsx 运行时需要，TypeScript 默认禁止）
+    "allowImportingTsExtensions": true,
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    // 教程通过 ../cordis.ts 转发到 vendor/cordis 的**源码**，于是那些 .ts 也会
+    // 进入本程序。它们有自己的一套编译选项，在 strict 下会报几十条与教程无关的
+    // TS7053 / TS2683。关掉这两项只是不再对「隐式 any」告警，其余 strict 检查
+    // （null 安全、类型不匹配等）全部保留；示例代码本身带完整标注，不受影响。
+    "noImplicitAny": false,
+    "noImplicitThis": false,
+    // setTimeout / console 来自 Node 类型
+    "types": ["node"],
+    "lib": ["ES2024"]
+  },
+  "include": ["**/*.ts"],
+  // 第二部分由 tsconfig.advanced.json 单独检查
+  "exclude": [
+    "11-loader-basics",
+    "12-config-driven",
+    "13-patch-layers",
+    "14-host-client"
+  ]
+}

@@ -1,0 +1,13 @@
+[
+  { "id": "echo-b", "disabled": true },
+  { "id": "echo-a", "config": { "message": "A 的配置被补丁覆盖了" } },
+  {
+    "insert": [
+      {
+        "id": "echo-c",
+        "name": "./plugins/echo.ts",
+        "config": { "message": "补丁插入的 C" }
+      }
+    ]
+  }
+]
