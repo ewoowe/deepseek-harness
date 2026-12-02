@@ -1,5 +1,5 @@
 {
-  // 调试 cordis-learning 下的 14 个示例。
+  // 调试 cordis-learning 下的 16 个示例。
   //
   // 示例是 TypeScript，运行时靠 tsx 直接执行，不需要先编译：
   //     node --import tsx/esm cordis-learning/01-hello-plugin/index.ts
@@ -29,7 +29,7 @@
     },
     {
       // 适合改完正在看的那个文件后立刻重跑：在当前编辑器标签上直接 F5。
-      // 11–14 的示例会在运行时动态 import plugins/ 下的文件，
+      // 11、12、16 的示例会在运行时动态 import plugins/ 下的文件，
       // 断点同样有效（同一套 sourcemap 机制）。
       "name": "教程：调试当前文件",
       "type": "node",
@@ -79,7 +79,9 @@
         "11-loader-basics",
         "12-config-driven",
         "13-patch-layers",
-        "14-host-client"
+        "14-host-client",
+        "15-symbol-events",
+        "16-yaml-include"
       ]
     }
   ]

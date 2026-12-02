@@ -1,0 +1,9 @@
+- id: greeter
+  name: ./plugins/greeter.ts
+  config:
+    text: 你好
+
+- id: reporter
+  name: ./plugins/reporter.ts
+  inject:
+    - greeter

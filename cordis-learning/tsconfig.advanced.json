@@ -1,5 +1,5 @@
 {
-  // 第二部分（11–14）的类型检查配置。
+  // 第二部分（11–14、16）的类型检查配置。
   //
   // 唯一的实质差异是下面的 paths：把 `@deepseek-ai/cordis*` 的**裸包导入**也指到
   // vendor 源码。
@@ -26,8 +26,9 @@
     "11-loader-basics/**/*.ts",
     "12-config-driven/**/*.ts",
     "13-patch-layers/**/*.ts",
-    "14-host-client/**/*.ts"
+    "14-host-client/**/*.ts",
+    "16-yaml-include/**/*.ts"
   ],
-  // 清掉基础配置里的 exclude，否则 11–14 会被排除在外
+  // 清掉基础配置里的 exclude，否则 11–14、16 会被排除在外
   "exclude": []
 }

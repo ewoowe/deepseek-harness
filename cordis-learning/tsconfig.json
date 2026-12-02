@@ -1,7 +1,7 @@
 {
   // 第一部分（01–10）的类型检查配置。
   //
-  // 第二部分（11–14）要 import Loader / Include 的源码，那些源码从
+  // 第二部分（11–14、16）要 import Loader / Include 的源码，那些源码从
   // `@deepseek-ai/cordis` 取类型时会解析到构建产物 d.ts，与教程从 src 取的
   // Context 形成「同构但不同源」的两个类型平面。它需要不同的解析设置，
   // 所以单独放在 tsconfig.advanced.json 里检查。
@@ -34,6 +34,7 @@
     "11-loader-basics",
     "12-config-driven",
     "13-patch-layers",
-    "14-host-client"
+    "14-host-client",
+    "16-yaml-include"
   ]
 }

@@ -1,0 +1,70 @@
+{
+  // Open this file with VSCode to study/debug only the tutorial and the four
+  // vendor directories it imports, instead of configuring every tsconfig in
+  // the full 500+ project monorepo.
+  "folders": [
+    {
+      "name": "cordis-learning",
+      "path": "."
+    },
+    {
+      "name": "vendor/cordis",
+      "path": "../vendor/cordis"
+    },
+    {
+      "name": "vendor/loader",
+      "path": "../vendor/loader"
+    },
+    {
+      "name": "vendor/include",
+      "path": "../vendor/include"
+    }
+  ],
+  "settings": {
+    "typescript.tsserver.maxTsServerMemory": 8192,
+    "typescript.disableAutomaticTypeAcquisition": true,
+    "typescript.preferences.includePackageJsonAutoImports": "off",
+    "files.watcherExclude": {
+      "**/node_modules/**": true,
+      "**/lib/**": true,
+      "**/dist/**": true,
+      "**/snapshots/**": true
+    },
+    "search.exclude": {
+      "**/node_modules/**": true,
+      "**/lib/**": true,
+      "**/dist/**": true,
+      "**/snapshots/**": true
+    }
+  },
+  "launch": {
+    "configurations": [
+      {
+        "name": "教程：调试当前文件",
+        "type": "node",
+        "request": "launch",
+        "program": "${file}",
+        "cwd": "${workspaceFolder:cordis-learning}",
+        "runtimeArgs": [
+          "--import",
+          "tsx/esm",
+          "--enable-source-maps"
+        ],
+        "sourceMaps": true,
+        "skipFiles": [
+          "<node_internals>/**",
+          "**/node_modules/**"
+        ],
+        "resolveSourceMapLocations": [
+          "${workspaceFolder:cordis-learning}/**",
+          "${workspaceFolder:vendor/cordis}/**",
+          "${workspaceFolder:vendor/loader}/**",
+          "${workspaceFolder:vendor/include}/**"
+        ],
+        "smartStep": true,
+        "console": "integratedTerminal",
+        "internalConsoleOptions": "neverOpen"
+      }
+    ]
+  }
+}
