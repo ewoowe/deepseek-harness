@@ -90,8 +90,10 @@ node_modules/.bin/tsc --noEmit -p cordis-learning/tsconfig.advanced.json
 |---|---|---|
 | 15 | Symbol 事件 | 用 Symbol / Symbol.for 作私有或跨模块共享的事件名 |
 | 16 | YAML + Include | 真实 `cordis.yml` 经 Include 解析成 Loader 条目树 |
+| 17 | 命名空间 ctx 属性 | `ctx['svc.a']` 与 `ctx.svc.a` 共用一份实现，以及 `symbols.receiver` 的传递 |
 
-15 依赖 04 的事件知识；16 依赖 11 的 Loader 知识和 02/03 的依赖知识。
+15 依赖 04 的事件知识；16 依赖 11 的 Loader 知识和 02/03 的依赖知识；
+17 是 09（反射）的延伸，只依赖内核，可以在读完第一部分后单独看。
 
 > **关于 YAML**：真实 dsh 用 `cordis.yml` 由 `@deepseek-ai/cordis-plugin-include` 解析。
 > 12 为了不依赖 YAML 包，用 JSON 表达同一份「条目列表 + 补丁」；16 则演示真实

@@ -81,7 +81,8 @@
         "13-patch-layers",
         "14-host-client",
         "15-symbol-events",
-        "16-yaml-include"
+        "16-yaml-include",
+        "17-namespaced-ctx-props"
       ]
     }
   ]
