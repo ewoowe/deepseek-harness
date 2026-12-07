@@ -1,5 +1,9 @@
 {
-  // 调试 cordis-learning 下的 18 个示例（01–18）。
+  // 调试 cordis-learning 下的 38 个示例（01–38）。
+  //
+  // 01–05 内核入门、06–11 生命周期、12–23 ctx 能力与拦截配置、24–26 注入声明、
+  // 27–28 代理访问形态、29–33 追踪代理、34–38 装配层；29–33 每课 README 里有一张
+  // 「断点位置」表，配合下面的「选择示例调试」逐行停下来看。
   //
   // 示例是 TypeScript，运行时靠 tsx 直接执行，不需要先编译：
   //     node --import tsx/esm cordis-learning/01-hello-plugin/index.ts
@@ -65,25 +69,45 @@
       "id": "example",
       "type": "pickString",
       "description": "选择要调试的示例",
-      "options": [
+            "options": [
         "01-hello-plugin",
         "02-provide-inject",
         "03-service-class",
         "04-events",
-        "05-effects",
-        "06-inject-reactivity",
-        "07-nested-plugins",
-        "08-isolate",
-        "09-reflection",
-        "10-capstone",
-        "11-loader-basics",
-        "12-config-driven",
-        "13-patch-layers",
-        "14-host-client",
-        "15-symbol-events",
-        "16-yaml-include",
-        "17-namespaced-ctx-props",
-        "18-callable-service"
+        "05-symbol-events",
+        "06-effects",
+        "07-inject-reactivity",
+        "08-nested-plugins",
+        "09-isolate",
+        "10-reflection",
+        "11-capstone",
+        "12-context-is",
+        "13-root",
+        "14-init",
+        "15-check",
+        "16-extend",
+        "17-effect",
+        "18-metadata",
+        "19-intercept",
+        "20-resolve-intercept",
+        "21-merge-intercept",
+        "22-isolate",
+        "23-filter",
+        "24-decorator",
+        "25-init-hooks",
+        "26-check-proto",
+        "27-namespaced-ctx-props",
+        "28-callable-service",
+        "29-tracker",
+        "30-shadow",
+        "31-caller",
+        "32-original",
+        "33-receiver",
+        "34-loader-basics",
+        "35-config-driven",
+        "36-patch-layers",
+        "37-yaml-include",
+        "38-host-client"
       ]
     }
   ]

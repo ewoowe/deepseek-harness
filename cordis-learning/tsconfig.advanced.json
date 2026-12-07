@@ -1,5 +1,5 @@
 {
-  // 第二部分（11–14、16）的类型检查配置。
+  // 装配层（34–38）的类型检查配置。
   //
   // 唯一的实质差异是下面的 paths：把 `@deepseek-ai/cordis*` 的**裸包导入**也指到
   // vendor 源码。
@@ -23,12 +23,12 @@
     }
   },
   "include": [
-    "11-loader-basics/**/*.ts",
-    "12-config-driven/**/*.ts",
-    "13-patch-layers/**/*.ts",
-    "14-host-client/**/*.ts",
-    "16-yaml-include/**/*.ts"
+    "34-loader-basics/**/*.ts",
+    "35-config-driven/**/*.ts",
+    "36-patch-layers/**/*.ts",
+    "37-yaml-include/**/*.ts",
+    "38-host-client/**/*.ts"
   ],
-  // 清掉基础配置里的 exclude，否则 11–14、16 会被排除在外
+  // 清掉基础配置里的 exclude，否则 34–38 会被排除在外
   "exclude": []
 }

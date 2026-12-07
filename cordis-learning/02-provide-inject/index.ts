@@ -31,7 +31,7 @@ const consumer = {
   name: 'consumer',
 
   // 依赖声明。数组形式表示「这些服务都必须存在」，也可以写成
-  // { greeter: config } 的对象形式来同时携带服务级的拦截配置（见 09）。
+  // { greeter: config } 的对象形式来同时携带服务级的拦截配置（见 10）。
   inject: ['greeter'],
 
   apply(c: Context) {

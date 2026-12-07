@@ -1,7 +1,7 @@
 {
-  // 第一部分（01–10）与补充篇（15–17）的类型检查配置。
+  // 内核 + symbols 部分（01–33）的类型检查配置。
   //
-  // 第二部分（11–14、16）要 import Loader / Include 的源码，那些源码从
+  // 装配层（34–38）要 import Loader / Include 的源码，那些源码从
   // `@deepseek-ai/cordis` 取类型时会解析到构建产物 d.ts，与教程从 src 取的
   // Context 形成「同构但不同源」的两个类型平面。它需要不同的解析设置，
   // 所以单独放在 tsconfig.advanced.json 里检查。
@@ -29,12 +29,12 @@
     "lib": ["ES2024"]
   },
   "include": ["**/*.ts"],
-  // 第二部分由 tsconfig.advanced.json 单独检查
+  // 装配层（34–38）由 tsconfig.advanced.json 单独检查
   "exclude": [
-    "11-loader-basics",
-    "12-config-driven",
-    "13-patch-layers",
-    "14-host-client",
-    "16-yaml-include"
+    "34-loader-basics",
+    "35-config-driven",
+    "36-patch-layers",
+    "37-yaml-include",
+    "38-host-client"
   ]
 }
