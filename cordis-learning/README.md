@@ -11,7 +11,8 @@ Cordis 是 dsh 的插件运行时。抓住一句话就够了：
 - **第一部分（01–10）内核**：context / plugin / fiber / service / event / effect / isolate / reflect。
 - **第二部分（11–14）装配层**：Loader 配置树、配置驱动与补丁分层（profile 的模型）、
   client 与 host 的双端拆分。
-- **补充（15–16）**：Symbol 事件，以及真实 YAML + Include 的端到端装载。
+- **补充（15–18）**：Symbol 事件、真实 YAML + Include 的端到端装载、
+  命名空间 ctx 属性，以及可调用服务。
 
 建议先读完第一部分再看第二部分：装配层几乎每个概念都建立在内核之上。
 
@@ -91,9 +92,11 @@ node_modules/.bin/tsc --noEmit -p cordis-learning/tsconfig.advanced.json
 | 15 | Symbol 事件 | 用 Symbol / Symbol.for 作私有或跨模块共享的事件名 |
 | 16 | YAML + Include | 真实 `cordis.yml` 经 Include 解析成 Loader 条目树 |
 | 17 | 命名空间 ctx 属性 | `ctx['svc.a']` 与 `ctx.svc.a` 共用一份实现，以及 `symbols.receiver` 的传递 |
+| 18 | 可调用服务 | `[Service.invoke]` 让服务对象本身是函数：`ctx.tally(5)` 与 `ctx.tally.add(2)` 共存 |
 
 15 依赖 04 的事件知识；16 依赖 11 的 Loader 知识和 02/03 的依赖知识；
-17 是 09（反射）的延伸，只依赖内核，可以在读完第一部分后单独看。
+17 是 09（反射）的延伸，只依赖内核，可以在读完第一部分后单独看；
+18 建立在 03 之上，讲 `ctx.logger(...)` / `ctx.http(...)` 这类「既能调用又带方法」的服务怎么写。
 
 > **关于 YAML**：真实 dsh 用 `cordis.yml` 由 `@deepseek-ai/cordis-plugin-include` 解析。
 > 12 为了不依赖 YAML 包，用 JSON 表达同一份「条目列表 + 补丁」；16 则演示真实

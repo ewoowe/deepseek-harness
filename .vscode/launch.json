@@ -1,5 +1,5 @@
 {
-  // 调试 cordis-learning 下的 16 个示例。
+  // 调试 cordis-learning 下的 18 个示例（01–18）。
   //
   // 示例是 TypeScript，运行时靠 tsx 直接执行，不需要先编译：
   //     node --import tsx/esm cordis-learning/01-hello-plugin/index.ts
@@ -82,7 +82,8 @@
         "14-host-client",
         "15-symbol-events",
         "16-yaml-include",
-        "17-namespaced-ctx-props"
+        "17-namespaced-ctx-props",
+        "18-callable-service"
       ]
     }
   ]
