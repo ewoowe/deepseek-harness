@@ -10,13 +10,13 @@
   // 不同，于是 `Context` 变成两个互不兼容的类型 —— 仓库的 tsconfig.base.json 把
   // 这个现象叫作「把宿主类型分裂成两个平面」。统一到 src 后，两边是同一个声明。
   //
+  // 这里不设 baseUrl：TypeScript 4.1 起 paths 可以省略它，条目直接相对本文件解析；
+  // 而 TypeScript 7 已移除 baseUrl（会报 TS5102），所以两个版本都能吃这份配置。
+  //
   // 检查方式：
   //   node_modules/.bin/tsc --noEmit -p cordis-learning/tsconfig.advanced.json
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    "baseUrl": ".",
-    // baseUrl 在 TS 7.0 会移除；这里仍需要它来锚定 paths（去掉它 paths 会失效）。
-    "ignoreDeprecations": "6.0",
     "paths": {
       "@deepseek-ai/cordis": ["../vendor/cordis/src/index.ts"],
       "@deepseek-ai/cordis-plugin-loader": ["../vendor/loader/src/index.ts"]
